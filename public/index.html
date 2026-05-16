@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活百科 - 科普常识网站</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="logo">📚 生活百科</h1>
+                    <nav class="nav">
+                        <a href="#" class="nav-link active" data-page="home">首页</a>
+                        <a href="#" class="nav-link" data-page="categories">分类</a>
+                        <a href="#" class="nav-link" data-page="quiz">答题</a>
+                        <a href="#" class="nav-link" data-page="favorites">收藏</a>
+                        <a href="#" class="nav-link" data-page="admin">管理</a>
+                    </nav>
+                    <div class="user-area" id="userArea">
+                        <button class="btn btn-primary" id="loginBtn">登录</button>
+                        <button class="btn btn-outline" id="registerBtn">注册</button>
+                    </div>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <div id="page-home" class="page active">
+                    <div class="search-section">
+                        <h2>一键查询</h2>
+                        <p>搜索食材/物品，立即了解能不能吃、危害及正确做法</p>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="输入食材或物品名称...">
+                            <button class="btn btn-primary" id="searchBtn">🔍 搜索</button>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+
+                    <div class="carousel-section">
+                        <h2>📅 每日生活冷知识</h2>
+                        <div class="carousel" id="carousel">
+                            <div class="carousel-container" id="carouselContainer"></div>
+                            <button class="carousel-btn prev" id="prevBtn">‹</button>
+                            <button class="carousel-btn next" id="nextBtn">›</button>
+                        </div>
+                        <div class="carousel-dots" id="carouselDots"></div>
+                    </div>
+
+                    <div class="today-tip">
+                        <h3>✨ 今日推荐</h3>
+                        <div class="tip-card" id="todayTip"></div>
+                    </div>
+
+                    <div class="quick-categories">
+                        <h2>🏷️ 快速分类</h2>
+                        <div class="category-grid" id="categoryGrid"></div>
+                    </div>
+                </div>
+
+                <div id="page-categories" class="page">
+                    <h2>📂 常识分类</h2>
+                    <div class="category-tabs" id="categoryTabs"></div>
+                    <div class="subcategory-filter" id="subcategoryFilter"></div>
+                    <div class="knowledge-list" id="knowledgeList"></div>
+                </div>
+
+                <div id="page-quiz" class="page">
+                    <h2>🎮 趣味答题闯关</h2>
+                    <div class="quiz-intro" id="quizIntro">
+                        <div class="quiz-stats">
+                            <div class="stat-card">
+                                <span class="stat-value" id="totalQuestions">0</span>
+                                <span class="stat-label">题目数量</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="rankPosition">-</span>
+                                <span class="stat-label">我的排名</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="startQuizBtn">开始答题</button>
+                    </div>
+                    <div class="quiz-game" id="quizGame" style="display: none;">
+                        <div class="quiz-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">1/10</span>
+                        </div>
+                        <div class="question-card" id="questionCard"></div>
+                        <div class="quiz-actions" id="quizActions" style="display: none;">
+                            <button class="btn btn-primary" id="nextQuestionBtn">下一题</button>
+                            <button class="btn btn-outline" id="submitQuizBtn">提交答案</button>
+                        </div>
+                    </div>
+                    <div class="quiz-result" id="quizResult" style="display: none;">
+                        <h3>🎉 答题完成！</h3>
+                        <div class="result-score">
+                            <span class="score-value" id="finalScore">0</span>
+                            <span class="score-label">分</span>
+                        </div>
+                        <button class="btn btn-primary" id="restartQuizBtn">再来一次</button>
+                    </div>
+                    <div class="rank-section">
+                        <h3>🏆 排行榜</h3>
+                        <div class="rank-list" id="rankList"></div>
+                    </div>
+                </div>
+
+                <div id="page-favorites" class="page">
+                    <h2>⭐ 我的收藏</h2>
+                    <div class="favorites-list" id="favoritesList">
+                        <p class="empty-tip">请先登录后查看收藏内容</p>
+                    </div>
+                </div>
+
+                <div id="page-admin" class="page">
+                    <h2>⚙️ 内容管理</h2>
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-tab="list">内容列表</button>
+                        <button class="admin-tab" data-tab="add">添加内容</button>
+                    </div>
+                    <div id="admin-list" class="admin-panel active">
+                        <div class="admin-actions">
+                            <input type="text" id="adminSearch" placeholder="搜索内容...">
+                            <button class="btn btn-primary" id="addNewBtn">+ 添加新内容</button>
+                        </div>
+                        <div class="admin-list" id="adminList"></div>
+                    </div>
+                    <div id="admin-add" class="admin-panel">
+                        <form class="admin-form" id="knowledgeForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>分类</label>
+                                    <select id="formCategory" required>
+                                        <option value="">请选择分类</option>
+                                        <option value="食材安全">食材安全</option>
+                                        <option value="家居生活">家居生活</option>
+                                        <option value="健康养生">健康养生</option>
+                                        <option value="育儿常识">育儿常识</option>
+                                        <option value="养老常识">养老常识</option>
+                                        <option value="节气时令">节气时令</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>子分类</label>
+                                    <input type="text" id="formSubcategory" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>标题</label>
+                                <input type="text" id="formTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label>详细内容</label>
+                                <textarea id="formContent" rows="4" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>能否食用/使用</label>
+                                    <select id="formCanEat">
+                                        <option value="true">可以</option>
+                                        <option value="false">不可以</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>危害说明</label>
+                                <textarea id="formHarm" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>正确做法</label>
+                                <textarea id="formCorrectMethod" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>标签（逗号分隔）</label>
+                                <input type="text" id="formTags" placeholder="例如：土豆,发芽,中毒">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancelFormBtn">取消</button>
+                                <button type="submit" class="btn btn-primary">保存</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>© 2024 生活百科 - 让常识更简单</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">×</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-type="login">登录</button>
+                <button class="auth-tab" data-type="register">注册</button>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="authUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+                <div class="form-group" id="emailGroup" style="display: none;">
+                    <label>邮箱（选填）</label>
+                    <input type="email" id="authEmail">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">提交</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-content">
+            <span class="modal-close" id="detailClose">×</span>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
