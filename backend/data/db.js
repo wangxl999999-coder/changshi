@@ -23,7 +23,7 @@ function initDB() {
 }
 
 function initSampleData() {
-  db.get('knowledge').push(
+  const knowledgeData = [
     {
       id: 1,
       category: '食材安全',
@@ -107,10 +107,50 @@ function initSampleData() {
       correctMethod: '多吃新鲜蔬菜，适当运动增强免疫力',
       tags: ['惊蛰', '节气', '养生'],
       createdAt: new Date().toISOString()
+    },
+    {
+      id: 8,
+      category: '食材安全',
+      subcategory: '相克误区',
+      title: '牛奶和橘子能一起吃吗',
+      content: '牛奶中的蛋白质遇到橘子中的果酸会凝固，影响消化吸收。',
+      canEat: true,
+      harm: '可能引起消化不良',
+      correctMethod: '间隔1小时以上食用更佳',
+      tags: ['牛奶', '橘子', '相克'],
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 9,
+      category: '家居生活',
+      subcategory: '清洁妙招',
+      title: '如何去除水壶水垢',
+      content: '水壶使用时间长了会产生水垢，影响水质和加热效率。',
+      canEat: true,
+      harm: '无',
+      correctMethod: '用白醋或小苏打加水煮沸后静置，水垢可轻松去除',
+      tags: ['水壶', '水垢', '清洁'],
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 10,
+      category: '健康养生',
+      subcategory: '运动误区',
+      title: '饭后立即运动好吗',
+      content: '饭后立即运动会影响消化功能，长期可能引起肠胃疾病。',
+      canEat: true,
+      harm: '影响消化，可能导致肠胃不适',
+      correctMethod: '饭后1-2小时再进行运动',
+      tags: ['饭后', '运动', '误区'],
+      createdAt: new Date().toISOString()
     }
-  ).write();
-  
-  db.get('dailyTips').push(
+  ];
+
+  knowledgeData.forEach(item => {
+    db.get('knowledge').push(item).write();
+  });
+
+  const dailyTipsData = [
     {
       id: 1,
       date: '2026-05-16',
@@ -128,10 +168,26 @@ function initSampleData() {
       date: '2026-05-18',
       content: '喝酸奶能解酒后烦躁，酸奶能保护胃黏膜、延缓酒精吸收。',
       source: '养生堂'
+    },
+    {
+      id: 4,
+      date: '2026-05-19',
+      content: '每天喝8杯水有助于新陈代谢，保持身体健康。',
+      source: '健康指南'
+    },
+    {
+      id: 5,
+      date: '2026-05-20',
+      content: '午睡时间不宜过长，20-30分钟最佳，可有效恢复精力。',
+      source: '生活小百科'
     }
-  ).write();
-  
-  db.get('quizzes').push(
+  ];
+
+  dailyTipsData.forEach(item => {
+    db.get('dailyTips').push(item).write();
+  });
+
+  const quizzesData = [
     {
       id: 1,
       level: 1,
@@ -155,8 +211,37 @@ function initSampleData() {
       options: ['可以', '不可以', '少量可以', '稀释后可以'],
       answer: 1,
       explanation: '1岁以下婴儿肠道菌群尚未健全，食用蜂蜜可能感染肉毒杆菌。'
+    },
+    {
+      id: 4,
+      level: 1,
+      question: '微波炉可以加热整颗带壳鸡蛋吗？',
+      options: ['可以', '不可以', '只有大火可以', '只有小火可以'],
+      answer: 1,
+      explanation: '微波炉加热整颗鸡蛋会因内部压力过大而爆炸。'
+    },
+    {
+      id: 5,
+      level: 2,
+      question: '去除水壶水垢的有效方法是？',
+      options: ['用刀刮', '用白醋煮沸', '用洗洁精洗', '用水冲'],
+      answer: 1,
+      explanation: '用白醋或小苏打加水煮沸后静置，水垢可轻松去除。'
     }
-  ).write();
+  ];
+
+  quizzesData.forEach(item => {
+    db.get('quizzes').push(item).write();
+  });
+
+  db.get('users').push({
+    id: 999,
+    username: 'admin',
+    password: '$2a$10$9zPvDkC8g8h7j6k5m4n3b2v1x0z9y8w7v6u5t4s3r2q1p0o9n8m7l6',
+    email: 'admin@example.com',
+    role: 'admin',
+    createdAt: new Date().toISOString()
+  }).write();
 }
 
 module.exports = { db, initDB };

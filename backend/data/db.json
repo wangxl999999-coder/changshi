@@ -1,5 +1,14 @@
 {
-  "users": [],
+  "users": [
+    {
+      "id": 999,
+      "username": "admin",
+      "password": "$2b$10$/xFIOmc6cGFmYtrZT4qgbuCXoymMoThzVpwFyDBzviWab.9Hnn0Gm",
+      "email": "admin@example.com",
+      "role": "admin",
+      "createdAt": "2026-05-16T13:01:14.172Z"
+    }
+  ],
   "knowledge": [
     {
       "id": 1,
@@ -15,7 +24,7 @@
         "发芽",
         "中毒"
       ],
-      "createdAt": "2026-05-16T12:39:24.909Z"
+      "createdAt": "2026-05-16T12:57:27.511Z"
     },
     {
       "id": 2,
@@ -31,7 +40,7 @@
         "保鲜",
         "水果"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
     },
     {
       "id": 3,
@@ -47,7 +56,7 @@
         "维生素C",
         "相克"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
     },
     {
       "id": 4,
@@ -63,7 +72,7 @@
         "鸡蛋",
         "安全"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
     },
     {
       "id": 5,
@@ -79,7 +88,7 @@
         "用药",
         "禁忌"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
     },
     {
       "id": 6,
@@ -95,7 +104,7 @@
         "婴儿",
         "安全"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
     },
     {
       "id": 7,
@@ -111,10 +120,79 @@
         "节气",
         "养生"
       ],
-      "createdAt": "2026-05-16T12:39:24.911Z"
+      "createdAt": "2026-05-16T12:57:27.513Z"
+    },
+    {
+      "id": 8,
+      "category": "食材安全",
+      "subcategory": "相克误区",
+      "title": "牛奶和橘子能一起吃吗",
+      "content": "牛奶中的蛋白质遇到橘子中的果酸会凝固，影响消化吸收。",
+      "canEat": true,
+      "harm": "可能引起消化不良",
+      "correctMethod": "间隔1小时以上食用更佳",
+      "tags": [
+        "牛奶",
+        "橘子",
+        "相克"
+      ],
+      "createdAt": "2026-05-16T12:57:27.513Z"
+    },
+    {
+      "id": 9,
+      "category": "家居生活",
+      "subcategory": "清洁妙招",
+      "title": "如何去除水壶水垢",
+      "content": "水壶使用时间长了会产生水垢，影响水质和加热效率。",
+      "canEat": true,
+      "harm": "无",
+      "correctMethod": "用白醋或小苏打加水煮沸后静置，水垢可轻松去除",
+      "tags": [
+        "水壶",
+        "水垢",
+        "清洁"
+      ],
+      "createdAt": "2026-05-16T12:57:27.513Z"
+    },
+    {
+      "id": 10,
+      "category": "健康养生",
+      "subcategory": "运动误区",
+      "title": "饭后立即运动好吗",
+      "content": "饭后立即运动会影响消化功能，长期可能引起肠胃疾病。",
+      "canEat": true,
+      "harm": "影响消化，可能导致肠胃不适",
+      "correctMethod": "饭后1-2小时再进行运动",
+      "tags": [
+        "饭后",
+        "运动",
+        "误区"
+      ],
+      "createdAt": "2026-05-16T12:57:27.513Z"
+    },
+    {
+      "id": 1778936667709,
+      "category": "家居生活",
+      "subcategory": "sdf",
+      "title": "sdf",
+      "content": "sdf",
+      "canEat": true,
+      "harm": "sdfsdf",
+      "correctMethod": "sdf",
+      "tags": [
+        "sdfsf"
+      ],
+      "createdAt": "2026-05-16T13:04:27.709Z"
     }
   ],
-  "favorites": [],
+  "favorites": [
+    {
+      "id": 1778936682246,
+      "userId": 999,
+      "knowledgeId": 1778936667709,
+      "createdAt": "2026-05-16T13:04:42.246Z"
+    }
+  ],
   "quizzes": [
     {
       "id": 1,
@@ -154,9 +232,43 @@
       ],
       "answer": 1,
       "explanation": "1岁以下婴儿肠道菌群尚未健全，食用蜂蜜可能感染肉毒杆菌。"
+    },
+    {
+      "id": 4,
+      "level": 1,
+      "question": "微波炉可以加热整颗带壳鸡蛋吗？",
+      "options": [
+        "可以",
+        "不可以",
+        "只有大火可以",
+        "只有小火可以"
+      ],
+      "answer": 1,
+      "explanation": "微波炉加热整颗鸡蛋会因内部压力过大而爆炸。"
+    },
+    {
+      "id": 5,
+      "level": 2,
+      "question": "去除水壶水垢的有效方法是？",
+      "options": [
+        "用刀刮",
+        "用白醋煮沸",
+        "用洗洁精洗",
+        "用水冲"
+      ],
+      "answer": 1,
+      "explanation": "用白醋或小苏打加水煮沸后静置，水垢可轻松去除。"
     }
   ],
-  "quizRecords": [],
+  "quizRecords": [
+    {
+      "id": 1778936631648,
+      "userId": 999,
+      "score": 0,
+      "total": 5,
+      "createdAt": "2026-05-16T13:03:51.648Z"
+    }
+  ],
   "dailyTips": [
     {
       "id": 1,
@@ -175,6 +287,18 @@
       "date": "2026-05-18",
       "content": "喝酸奶能解酒后烦躁，酸奶能保护胃黏膜、延缓酒精吸收。",
       "source": "养生堂"
+    },
+    {
+      "id": 4,
+      "date": "2026-05-19",
+      "content": "每天喝8杯水有助于新陈代谢，保持身体健康。",
+      "source": "健康指南"
+    },
+    {
+      "id": 5,
+      "date": "2026-05-20",
+      "content": "午睡时间不宜过长，20-30分钟最佳，可有效恢复精力。",
+      "source": "生活小百科"
     }
   ],
   "shares": []

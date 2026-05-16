@@ -545,7 +545,7 @@ class App {
 
     renderQuestion() {
         const question = this.quizQuestions[this.currentQuestionIndex];
-        const progress = ((this.currentQuestionIndex + 1) / this.quizQuestions.length * 100;
+        const progress = ((this.currentQuestionIndex + 1) / this.quizQuestions.length) * 100;
         
         document.getElementById('progressFill').style.width = `${progress}%`;
         document.getElementById('progressText').textContent = 
@@ -727,4 +727,6 @@ class App {
     }
 }
 
-const app = new App();
+document.addEventListener('DOMContentLoaded', function() {
+    window.app = new App();
+});
